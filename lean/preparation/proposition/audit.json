@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At j = 0 and r > 0 the term vanishes. Negative j and negative exponents are included.",
+      "clause": "laurent-summand",
+      "conclusion": "The Lean summand and the OEIS summand give the same formal Laurent series at each integer index.",
+      "definitions": "HahnSeries.single j 1 is the monomial x^j in the Laurent field over the rationals. The exponent is the integer r+j and integer power uses the field inverse for negative exponents.",
+      "dependencies": "Mathlib's Laurent field, Hahn monomials and integer powers implement the operations in %N.",
+      "hypotheses": "The source restricts rows to r ≥ 1. In C.7 the index is r = 2n − 1 with n ≥ 2, so r is positive.",
+      "nonvacuity": "The first positive index j = 1 gives a monomial times a unit with least exponent 1.",
+      "quantifiers": "The summand runs over every integer j for a fixed positive row r.",
+      "scope_and_credit": "This is Paul D. Hanna's definition in A391810 revision 39, %N and Formula (1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant coefficient uses k = 0. In odd row 2n−1 the inclusive endpoint is n² and the C.7 column n²−1 lies one column before it.",
+      "clause": "row-coefficient",
+      "conclusion": "The finite-support coefficient sum gives the coefficient of the original formally summable Laurent family.",
+      "definitions": "A391810.T is the finite-support sum over all integer summand indices of coefficients at exponent −k. For j > 0 the least exponent is j. For j = −h < 0 it is h(h−r−1). Both tails tend to positive infinity and the positive-row family has a lower bound.",
+      "dependencies": "The family and coefficient identity follow from the Laurent order calculation and agree with HannaLaurentRowSums.family and SummableFamily.coeff_hsum at the cited TrureTuring commit.",
+      "hypotheses": "The row r is positive. The evaluated k is nonnegative and in the source row range.",
+      "nonvacuity": "At n = 2 the source row has r = 3 and includes the evaluated column k = 3.",
+      "quantifiers": "Each column in a positive row is indexed by an integer k between 0 and floor((r+1)/2)^2, inclusive.",
+      "scope_and_credit": "The source row range is the comment preceding (C.1). Formula (1) fixes the sign of the coefficient exponent and includes the constant term.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The assertion starts at n = 2, where it gives T(3,3) = 2. It includes both parities of n.",
+      "clause": "odd-penultimate-coefficient",
+      "conclusion": "The coefficient is 2 times the nth power of −1. The OEIS order of the two factors is equivalent by commutativity.",
+      "definitions": "The row index 2*n−1 is odd and the column index n^2−1 is its penultimate column. The equality compares rational coefficients.",
+      "dependencies": "The equality uses the original Laurent coefficient throughout. Ma and Zhang's version 4, Corollary 3, proves it using the finite row polynomial. The fixed TrureTuring declaration HannaLaurentEndpoints.endpoints proves it in its third conjunct.",
+      "hypotheses": "The lower bound 2 ≤ n makes each natural subtraction agree with the source integer arithmetic.",
+      "nonvacuity": "Every integer n ≥ 2 selects an admissible row and column and is covered by the single equality.",
+      "quantifiers": "The equation runs over every integer n ≥ 2. Lean quantifies over every natural n with 2 ≤ n, which covers precisely these integers.",
+      "scope_and_credit": "Paul D. Hanna added (C.7) in revision 2 on 21 December 2025. Revision 39 of 3 February 2026 retains it under the conjectural formulas. (C.6) concerns the odd endpoint, while (C.8) and (C.9) concern even rows.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "435e5b028acc38a61e4ec88719c3ea02542fc207ceb5198ebdae2e942494c79b",
+  "repository": "lean4human/L4H-20261208-091713-2446-HannaA391810OddRowPenultimateCoefficient",
+  "reviewer_operation": "site-review-2uZEkU6sYuOq3g9AA224ardX3i2O3jx6F462tL6tcA0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The two published language versions, the frozen manuscript, and the frozen Lean target retain the complete C.7 identity from OEIS A391810 revision 39. The definitions at %N and Formula (1) give a bilateral Laurent coefficient at exponent −k, with column zero included. For positive r the terms with indices j > 0 and j = −h < 0 have least exponents j and h(h−r−1), respectively, so every coefficient receives only finitely many contributions. At r = 2n−1 the endpoint is n². The Lean condition 2 ≤ n preserves the quantified domain and makes both natural subtractions exact. The revision-2 diff identifies Hanna as the proposer. Corollary 3 of Ma and Zhang's version 4 and the third conjunct of the pinned TrureTuring theorem establish the later proof.",
+  "source_digest": "9923282f32d249e65dc2155ad6b8c62d2767537bcb26dd0026adb0fd13c51b32",
+  "target_id": "proposition"
+}

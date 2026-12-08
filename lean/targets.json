@@ -24,6 +24,30 @@
           "value": "该等式确定了行号至少为三的每个奇数行的倒数第二个系数。双边 Laurent 级数恰有两个求和项贡献该次幂，且两项同号。"
         }
       },
+      "review": {
+        "boundary_cases": "The least admissible n is 2. Its row is 3, its endpoint is 4 and the target evaluates column 3. In coefficient extraction, k = 0 denotes the constant term.",
+        "correspondence": {
+          "conclusion": "T(2n−1,n²−1) = 2(−1)^n.",
+          "correspondence": "The Lean target uses LaurentSeries ℚ, integer Hahn monomials, integer powers and the finite-support sum of the coefficients at exponent −k. It quantifies over the identical index range and compares the same coefficient with the same signed rational value.",
+          "definitions": "The OEIS %N, the comment giving the column range, and Formula (1) define the positive row, the formal Laurent coefficient at x=0 and the column convention.",
+          "hypotheses": "The equation ranges over all integers n ≥ 2. The corresponding row r = 2n−1 is positive and its column n²−1 is in the stated range.",
+          "reviewer": "site-review-2uZEkU6sYuOq3g9AA224ardX3i2O3jx6F462tL6tcA0",
+          "scope": "The target covers the whole of (C.7). The three adjacent endpoint formulas (C.6), (C.8) and (C.9) select a different row or a different column.",
+          "source_statement": "Paul D. Hanna, OEIS A391810 revision 39, 3 February 2026, COMMENT (C.7). The revision-2 history diff credits the addition to Hanna on 21 December 2025."
+        },
+        "dependencies": "The source definition uses formally summable Laurent series. Mathlib supplies LaurentSeries and HahnSeries. The downstream proof identifies the coefficientwise finite sum with the corresponding coefficient of the TrureTuring formal sum.",
+        "domains": "The summation index and Laurent exponents are integers. The row and column indices in Lean are natural numbers and satisfy the source bounds in every instance of the target. Coefficients lie in the rationals.",
+        "evidence": {
+          "audit_sha256": "cc506629370a48634acd0ca5d439d774b57ee1e871e2232baf978af8f250dce8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "435e5b028acc38a61e4ec88719c3ea02542fc207ceb5198ebdae2e942494c79b"
+        },
+        "nonvacuity": "Each n ≥ 2 yields an admissible row and column. In the row polynomial the two terms indexed by h = n−1 and h = n+1 both contribute (−1)^n at the selected degree.",
+        "preparer": "site-publication-c9fd496306ebc5c067c7c10cc0ec1aa4ce46bd17",
+        "reviewer": "site-review-2uZEkU6sYuOq3g9AA224ardX3i2O3jx6F462tL6tcA0",
+        "source_sha256": "9923282f32d249e65dc2155ad6b8c62d2767537bcb26dd0026adb0fd13c51b32",
+        "target_digest": "29e9d36cf2af4cc48961a2303dbdc4a2056c72bce8853ba84dfebf32ede92980"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "c9fd496306ebc5c067c7c10cc0ec1aa4ce46bd17",
         "sha256": "9923282f32d249e65dc2155ad6b8c62d2767537bcb26dd0026adb0fd13c51b32"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "29e9d36cf2af4cc48961a2303dbdc4a2056c72bce8853ba84dfebf32ede92980"
     }
   }
